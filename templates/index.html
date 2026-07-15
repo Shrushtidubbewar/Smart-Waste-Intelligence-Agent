@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Waste Intelligence Agent</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>♻️ Smart Waste Intelligence Agent</h1>
+
+        <p>
+            Enter a waste item to get AI-powered disposal and recycling guidance.
+        </p>
+
+
+        <form method="POST">
+
+            <input type="text" name="waste_item" placeholder="Example: Plastic Bottle" required>
+
+            <button type="submit">
+                Analyze Waste
+            </button>
+
+        </form>
+
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>Waste Analysis</h2>
+
+            <p><b>Item:</b> {{ result.item }}</p>
+
+            <p><b>AI Analysis:</b></p>
+
+            <div class="analysis-box">
+                {{ result.analysis | replace('\n', '<br>') | safe }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</body>
+
+</html>
